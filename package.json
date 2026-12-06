@@ -1,0 +1,19 @@
+{
+  "name": "feature-flags",
+  "version": "0.1.0",
+  "description": "Feature flags com rollout percentual deterministico, regras de segmentacao e API HTTP, sem dependencias.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "main": "src/lib.ts",
+  "scripts": {
+    "start": "node src/index.ts",
+    "demo": "node scripts/demo.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

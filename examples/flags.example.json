@@ -1,0 +1,61 @@
+{
+  "flags": [
+    {
+      "key": "novo-checkout",
+      "enabled": true,
+      "variants": [
+        { "key": "on", "value": true },
+        { "key": "off", "value": false }
+      ],
+      "offVariant": "off",
+      "rules": [
+        {
+          "id": "equipe-interna",
+          "conditions": [{ "attribute": "email", "operator": "endsWith", "value": "@exemplo.test" }],
+          "serve": { "variant": "on" }
+        },
+        {
+          "id": "paises-piloto",
+          "conditions": [{ "attribute": "country", "operator": "in", "value": ["BR", "PT"] }],
+          "serve": { "rollout": [{ "variant": "on", "weight": 25 }, { "variant": "off", "weight": 75 }] }
+        }
+      ],
+      "defaultServe": { "variant": "off" },
+      "salt": "v1"
+    },
+    {
+      "key": "tema-botao",
+      "variants": [
+        { "key": "azul", "value": "#1f6feb" },
+        { "key": "verde", "value": "#1a7f37" },
+        { "key": "laranja", "value": "#bc4c00" }
+      ],
+      "offVariant": "azul",
+      "defaultServe": {
+        "rollout": [
+          { "variant": "azul", "weight": 50 },
+          { "variant": "verde", "weight": 30 },
+          { "variant": "laranja", "weight": 20 }
+        ]
+      }
+    },
+    {
+      "key": "limite-exportacao",
+      "variants": [
+        { "key": "padrao", "value": 100 },
+        { "key": "ampliado", "value": 1000 }
+      ],
+      "offVariant": "padrao",
+      "rules": [
+        {
+          "id": "plano-pro",
+          "conditions": [
+            { "attribute": "plan", "operator": "eq", "value": "pro" },
+            { "attribute": "accountAgeDays", "operator": "gte", "value": 30 }
+          ],
+          "serve": { "variant": "ampliado" }
+        }
+      ]
+    }
+  ]
+}
